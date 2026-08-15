@@ -1,151 +1,144 @@
-🐦 Hand-Controlled Flappy Bird
+# 🐦 Hand-Controlled Flappy Bird
 
-A polished Flappy Bird-style game controlled using hand gesturesthrough your webcam.
+A fun **computer-vision-based Flappy Bird game** where you control the bird using your **hand movements instead of a keyboard**.
 
-The project combines MediaPipe hand tracking, OpenCV webcaminput, and Pygame to create a smooth, interactive game whereraising your index finger makes the bird flap.
+The webcam tracks your hand using **MediaPipe**, detects an intentional upward movement, and converts it into a **FLAP** command. The game itself is built using **Pygame**.
 
-✨ Features
+## ✨ Features
 
-🖐️ Hand-controlled gameplay
+* 🖐️ Real-time hand tracking using MediaPipe
+* ☝️ Control the bird using an upward hand movement
+* 📷 Small live webcam preview with hand landmarks
+* 🐦 Smooth Flappy Bird physics
+* 🟩 Randomly generated pipes
+* 🎯 Collision detection
+* 🏆 Score and best-score tracking
+* 🎵 Procedurally generated background music
+* 🔊 Flap, score, and game-over sound effects
+* ☁️ Animated clouds
+* ✨ Particle effects
+* 🎨 Custom game UI
+* ⌨️ Keyboard fallback controls
 
-Uses MediaPipe to track the hand through the webcam.
+---
 
-The index finger's vertical position is used as the controlsignal.
+## 🧠 How Does It Work?
 
-Raising the index finger triggers a flap.
+The project follows a simple computer-vision pipeline:
 
-🐦 Smooth Flappy Bird gameplay
+```text
+             📷 Webcam
+                 │
+                 ▼
+        ┌─────────────────┐
+        │    MediaPipe    │
+        │  Hand Tracking  │
+        └─────────────────┘
+                 │
+                 ▼
+        🖐️ Hand Landmarks
+                 │
+                 ▼
+       📍 Index Finger Position
+                 │
+                 ▼
+       ⬆️ Upward Movement
+                 │
+                 ▼
+          "FLAP" Command
+                 │
+                 ▼
+        ┌─────────────────┐
+        │     Pygame      │
+        │   Game Engine   │
+        └─────────────────┘
+                 │
+                 ▼
+              🐦 Bird
+```
 
-Gravity-based bird movement.
+### 1. Webcam
 
-Smooth flap physics.
+OpenCV captures frames from the webcam in real time.
 
-Moving pipes with randomly generated gaps.
+### 2. Hand Tracking
 
-Collision detection.
+MediaPipe detects the hand and identifies its landmarks.
 
-Score and best-score tracking.
+We mainly use the **index finger tip landmark** to track vertical movement.
 
-🎨 Polished UI
+### 3. Gesture Detection
 
-Gradient sky background.
+Instead of flapping whenever the hand is simply held at a certain height, the program compares the current and previous hand positions.
 
-Animated clouds.
+```text
+Previous Y = 0.60
+Current Y  = 0.50
 
-Animated bird wings.
+Upward movement = 0.10
+```
 
-Pipe caps and improved visuals.
+If the upward movement is large enough, it is interpreted as an intentional gesture:
 
-Start screen.
+```text
+Hand moves UP
+      ↓
+Gesture detected
+      ↓
+FLAP
+```
 
-Game-over screen.
+A cooldown is also used to prevent one movement from producing multiple flaps.
 
-Score display.
+### 4. Game Physics
 
-Particle effects when the bird flaps.
+Once a flap is detected, the bird receives an upward velocity.
 
-🎵 Built-in chiptune audio
+Gravity continuously pulls the bird downward.
 
-Music is generated programmatically.
-
-Flap, scoring, and game-over sound effects.
-
-No external audio files are required.
-
-⌨️ Keyboard controls
-
-Space → flap/start/restart.
-
-Q → quit.
-
-⚡ Performance
-
-Game runs at approximately 60 FPS.
-
-Webcam hand detection is processed separately at roughly 30 FPSto keep gameplay smooth.
-
-🧠 How It Works
-
-The overall pipeline is:
-
-Webcam
-   ↓
-OpenCV
-   ↓
-MediaPipe Hand Tracking
-   ↓
-Index Finger Y Position
-   ↓
-Gesture Detection
-   ↓
-FLAP / NO ACTION
-   ↓
-Bird Physics
-   ↓
-Pygame Rendering
-
-1. Webcam Capture
-
-OpenCV captures frames from the webcam.
-
-2. Hand Detection
-
-MediaPipe detects hand landmarks in each camera frame.
-
-The project uses landmark 8, corresponding to the index finger tip.
-
-3. Gesture Detection
-
-The index finger's normalized vertical position is used as the controlsignal.
-
-Conceptually:
-
-Index finger is high
-        ↓
-     FLAP
-        ↓
-Bird velocity becomes negative
-        ↓
-Bird moves upward
-
-If the hand is not above the threshold, the bird continues followingnormal gravity.
-
-4. Game Physics
-
-The bird has:
-
-Position
-
-Velocity
-
+```text
+FLAP
+ ↓
+Upward velocity
+ ↓
+🐦 moves up
+ ↓
 Gravity
+ ↓
+🐦 falls down
+```
 
-Flap velocity
+### 5. Pygame
 
-The bird continuously falls because of gravity. A flap applies an upwardvelocity.
+Pygame handles:
 
-5. Pipes
+* Rendering
+* Bird physics
+* Pipes
+* Collision detection
+* Scoring
+* Game states
+* Animations
+* Music
+* Sound effects
 
-Pipes move from right to left.
+---
 
-Each pipe has a randomly positioned gap that the bird must pass through.
+## 🛠️ Tech Stack
 
-6. Collision Detection
+| Technology    | Purpose                           |
+| ------------- | --------------------------------- |
+| **Python**    | Main programming language         |
+| **MediaPipe** | Hand tracking                     |
+| **OpenCV**    | Webcam input and image processing |
+| **Pygame**    | Game engine and rendering         |
+| **NumPy**     | Image/data processing             |
 
-The game checks for collisions with:
+---
 
-The top of the screen
+## 📁 Project Structure
 
-The ground
-
-The upper pipe
-
-The lower pipe
-
-A collision triggers the game-over state.
-
-📁 Project Structure
-
+```text
 HAND-RECOGNITION-GAME/
 │
 ├── Implementation.py
@@ -154,396 +147,390 @@ HAND-RECOGNITION-GAME/
 ├── GestureInterpreterModule.py
 ├── ScoringModule.py
 ├── requirements.txt
-├── README.md
-│
-└── venv/
+└── README.md
+```
 
-Implementation.py
+### Main Files
 
-Main game application.
+**`Implementation.py`**
 
-Responsible for:
+The main game file. It handles:
 
-Pygame initialization
+* Game loop
+* Pygame rendering
+* Bird physics
+* Pipes
+* Collision detection
+* Score
+* Camera preview
+* Gesture input
+* Music and sound
 
-Game loop
+**`HandRecognitionModule.py`**
 
-Input handling
+Handles MediaPipe hand detection and extracts the index-finger position.
 
-Webcam integration
+**`GameEnvironmentModule.py`**
 
-Game rendering
+Contains the game-environment logic.
 
-Music and sound
+**`GestureInterpreterModule.py`**
 
-Game states
+Responsible for interpreting detected hand movement as a game action.
 
-Particles
+**`ScoringModule.py`**
 
-Clouds
+Handles the scoring logic.
 
-Bird
+---
 
-Pipes
+## 🚀 Installation
 
-HandRecognitionModule.py
+### Prerequisites
 
-Handles MediaPipe hand tracking.
+We recommend:
 
-It:
+* Python **3.11**
+* A working webcam
+* Windows/Linux/macOS
 
-Receives webcam frames.
+### 1. Clone the repository
 
-Converts them to RGB.
+```bash
+git clone <YOUR_REPOSITORY_URL>
+cd HAND-RECOGNITION-GAME
+```
 
-Runs MediaPipe Hands.
+### 2. Create a virtual environment
 
-Extracts the index finger position.
+```bash
+python -m venv venv
+```
 
-Draws hand landmarks.
+### 3. Activate the environment
 
-GameEnvironmentModule.py
+**Windows PowerShell:**
 
-Contains the original game-environment logic, including:
-
-Bird position
-
-Gravity
-
-Velocity
-
-Pipe spawning
-
-Pipe movement
-
-Basic collision detection
-
-GestureInterpreterModule.py
-
-Maps the detected hand position to a game action:
-
-FLAP
-NO ACTION
-
-ScoringModule.py
-
-Tracks and returns the game score.
-
-🛠️ Requirements
-
-Recommended environment:
-
-Python 3.11
-
-Windows
-
-Webcam
-
-Main libraries:
-
-mediapipe==0.10.14
-pygame
-opencv-python / opencv-contrib-python
-numpy
-
-MediaPipe 0.10.14 is used because this project relies on themp.solutions.hands API.
-
-🚀 Installation
-
-1. Clone/download the project
-
-Open the project directory in VS Code.
-
-2. Create a virtual environment
-
-py -3.11 -m venv venv
-
-3. Activate it
-
+```powershell
 .\venv\Scripts\Activate.ps1
+```
 
-You should see:
+### 4. Install dependencies
 
-(venv)
+```bash
+python -m pip install -r requirements.txt
+```
 
-at the beginning of your terminal.
+If you don't have a `requirements.txt`, install manually:
 
-4. Install dependencies
-
+```bash
 python -m pip install mediapipe==0.10.14 pygame opencv-contrib-python
+```
 
-If required, install NumPy:
+---
 
-python -m pip install numpy
-
-5. Verify MediaPipe
-
-python -c "import mediapipe as mp; print(mp.__version__); print(mp.solutions.hands)"
-
-Expected output should contain:
-
-0.10.14
-
-▶️ Running the Game
-
-Make sure the terminal is inside the project folder:
-
-HAND-RECOGNITION-GAME
-
-Then run:
-
-python Implementation.py
-
-The webcam will start and the game window will appear.
-
-🎮 Controls
-
-Input                   Action
-
-☝️ Raise index finger   FlapSPACE                 Start / Flap / RestartQ                     Quit
-
-Starting the game
-
-You can press:
-
-SPACE
-
-or raise your hand.
-
-Restarting
-
-After Game Over:
-
-SPACE
-
-or raise your hand to restart.
-
-🎵 Audio
-
-The game does not require MP3 or WAV files.
-
-Instead, simple tones are generated programmatically using Python'sarray module and played using Pygame's mixer.
-
-The game includes:
-
-Background chiptune melody
-
-Flap sound
-
-Score sound
-
-Game-over sound
-
-This keeps the project self-contained.
-
-🎨 Game States
-
-The game has three main states:
-
-MENU
-  ↓
-PLAYING
-  ↓
-GAMEOVER
-  ↓
-PLAYING
-
-MENU
-
-Displays:
-
-Game title
-
-Instructions
-
-Start prompt
-
-PLAYING
-
-Displays:
-
-Bird
-
-Pipes
-
-Score
-
-Clouds
-
-Ground
-
-Particles
-
-GAMEOVER
-
-Displays:
-
-Final score
-
-Best score
-
-Restart instruction
-
-⚙️ Important Configuration
-
-Several gameplay parameters can be adjusted at the top ofImplementation.py.
-
-For example:
-
-WIDTH = 900
-HEIGHT = 700
-FPS = 60
-
-GRAVITY = 1250
-FLAP_VELOCITY = -450
-
-PIPE_WIDTH = 90
-PIPE_GAP = 190
-PIPE_SPEED = 270
-
-HAND_THRESHOLD = 0.45
-
-Making the game easier
-
-Increase:
-
-PIPE_GAP
-
-or decrease:
-
-PIPE_SPEED
-
-Making the game harder
-
-Decrease:
-
-PIPE_GAP
-
-or increase:
-
-PIPE_SPEED
-
-Changing hand sensitivity
-
-Adjust:
-
-HAND_THRESHOLD
-
-A smaller value means the finger needs to be higher before triggering aflap.
-
-🐛 Troubleshooting
-
-ModuleNotFoundError: No module named 'mediapipe'
+## ▶️ Running the Game
 
 Make sure the virtual environment is activated:
 
+```powershell
 .\venv\Scripts\Activate.ps1
+```
 
-Then verify:
+Then:
 
+```bash
+python Implementation.py
+```
+
+Your webcam will start automatically and the game window will appear.
+
+---
+
+## 🎮 Controls
+
+| Control              | Action                 |
+| -------------------- | ---------------------- |
+| 🖐️ Move hand upward | Flap                   |
+| `SPACE`              | Start / Flap / Restart |
+| `Q`                  | Quit                   |
+
+The game also displays a small **LIVE HAND TRACKING** window in the top-right corner so you can see what MediaPipe is detecting.
+
+---
+
+## ⚙️ Customization
+
+You can easily change the game difficulty in `Implementation.py`.
+
+### Bird jump
+
+```python
+FLAP_VELOCITY = -300
+```
+
+More negative → higher jump.
+
+For example:
+
+```python
+FLAP_VELOCITY = -350
+```
+
+gives a stronger jump.
+
+### Pipe gap
+
+```python
+PIPE_GAP = 230
+```
+
+Larger value → easier game.
+
+### Pipe distance
+
+```python
+PIPE_DISTANCE = 400
+```
+
+Larger value → more distance between consecutive pipe sets.
+
+### Hand sensitivity
+
+```python
+HAND_UP_THRESHOLD = 0.08
+```
+
+Larger value → requires a larger hand movement.
+
+For example:
+
+```python
+HAND_UP_THRESHOLD = 0.12
+```
+
+makes the gesture less sensitive.
+
+### Gesture cooldown
+
+```python
+HAND_COOLDOWN = 0.35
+```
+
+Increasing this prevents repeated flaps from happening too quickly.
+
+---
+
+## 🖥️ What the Game Looks Like
+
+The game consists of:
+
+```text
+┌─────────────────────────────────────────────┐
+│ Score                  ┌─────────────────┐  │
+│                        │ LIVE HAND       │  │
+│        ☁️              │   TRACKING      │  │
+│                 🐦     │     🖐️          │  │
+│                        └─────────────────┘  │
+│                                             │
+│              🟩                         🟩  │
+│              🟩                         🟩  │
+│                                             │
+│                    🐦                       │
+│                                             │
+│              🟩                         🟩  │
+│              🟩                         🟩  │
+│                                             │
+│              🌱 GROUND                      │
+└─────────────────────────────────────────────┘
+```
+
+---
+
+## 🤖 Where Is the AI?
+
+The computer-vision component is **MediaPipe's pre-trained hand-tracking model**.
+
+We don't train a neural network from scratch for this project.
+
+Instead:
+
+```text
+Pre-trained Model
+       ↓
+Detect Hand
+       ↓
+Extract Landmarks
+       ↓
+Our Gesture Logic
+       ↓
+Game Action
+```
+
+This makes the project a simple example of how **AI/computer vision can be integrated into an interactive application**.
+
+---
+
+## 🐛 Troubleshooting
+
+### `ModuleNotFoundError: No module named 'mediapipe'`
+
+Make sure your virtual environment is activated:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+Then:
+
+```powershell
+python -m pip install mediapipe==0.10.14
+```
+
+Check:
+
+```powershell
 python -c "import mediapipe as mp; print(mp.__version__)"
+```
 
-Also make sure VS Code is using:
+---
 
-venv\Scripts\python.exe
+### `ModuleNotFoundError: No module named 'cv2'`
 
-as its Python interpreter.
+Install OpenCV:
 
-ModuleNotFoundError: No module named 'cv2'
-
-Verify OpenCV:
-
-python -c "import cv2; print(cv2.__version__)"
-
-If necessary:
-
+```powershell
 python -m pip install opencv-contrib-python
+```
 
-Webcam does not open
+Check:
+
+```powershell
+python -c "import cv2; print(cv2.__version__)"
+```
+
+---
+
+### Webcam isn't opening
 
 Check that:
 
-Your webcam is connected.
+* Your webcam is connected.
+* Another application isn't using it.
+* Camera permissions are enabled.
+* The correct camera index is being used.
 
-No other application is using it.
+The default is:
 
-Camera permissions are enabled for VS Code/Python.
-
-cv2.VideoCapture(0) is using the correct camera index.
+```python
+cap = cv2.VideoCapture(0)
+```
 
 If you have multiple cameras, try:
 
-cv2.VideoCapture(1)
+```python
+cap = cv2.VideoCapture(1)
+```
 
-instead of:
+---
 
-cv2.VideoCapture(0)
+### Hand detection is too sensitive
 
-MediaPipe works but the game does not start
+Increase:
 
-Make sure you run the file from the directory containingImplementation.py:
+```python
+HAND_UP_THRESHOLD
+```
 
-cd HAND-RECOGNITION-GAME
-python Implementation.py
+For example:
 
-🔮 Possible Future Improvements
+```python
+HAND_UP_THRESHOLD = 0.12
+```
 
-Some ideas for extending the project:
+You can also increase:
 
-📈 Detect actual upward hand movement instead of simply checkingwhether the finger is above a threshold.
+```python
+HAND_COOLDOWN = 0.45
+```
 
-🖐️ Add multiple gestures for different actions.
+---
 
-🏅 Add a persistent high-score system.
+### Hand detection isn't triggering
 
-🎨 Add multiple themes/skins.
+Decrease:
 
-🌙 Add day/night mode.
+```python
+HAND_UP_THRESHOLD
+```
 
-🔊 Add volume controls.
+For example:
 
-🎚️ Add difficulty levels.
+```python
+HAND_UP_THRESHOLD = 0.05
+```
 
-📷 Add a small optional webcam preview.
+Make sure the index finger/hand is clearly visible to the webcam and that there is sufficient lighting.
 
-🧠 Add gesture calibration at the start of the game.
+---
 
-👥 Add multiplayer or two-hand controls.
+## 🔮 Future Improvements
 
-📊 Add gameplay statistics.
+Some possible extensions:
 
-🏆 Add achievements.
+* 🎯 More advanced gesture recognition
+* 🖐️ Different gestures for different actions
+* 🏅 Persistent high-score storage
+* 🎚️ Difficulty levels
+* 🌙 Day/night themes
+* 🔊 Volume controls
+* 👥 Multiplayer mode
+* 📊 Gameplay statistics
+* 🧠 Custom-trained gesture classification model
+* 📱 Support for other camera/input devices
+* 🎨 More bird and environment skins
 
-📌 Project Summary
+---
 
-Hand-Controlled Flappy Bird is a computer-vision-based game thatdemonstrates how a webcam and hand-tracking model can be used as ahuman-computer interface.
+## 🎓 What We Learned
 
-Instead of using a traditional keyboard controller, the player interactswith the game using hand movement detected by MediaPipe.
+This project demonstrates how different technologies can work together:
 
-The project combines:
-
+```text
 Computer Vision
-       +
+      +
 Gesture Recognition
-       +
+      +
 Game Physics
-       +
+      +
 Real-Time Rendering
-       +
-Procedural Audio
-       =
-Interactive AI Game
+      +
+Audio
+      =
+Interactive AI Application
+```
 
-👩‍💻 Tech Stack
+The main idea is simple:
 
-Python
+> **Use computer vision to understand the real world, convert that information into an action, and use the action to control a digital environment.**
 
-MediaPipe
+---
 
-OpenCV
+## ⭐ Project Highlights
 
-Pygame
+* Real-time computer vision
+* Pre-trained AI model integration
+* Gesture-based human-computer interaction
+* Real-time webcam processing
+* Game development with Python
+* Procedural audio generation
+* Physics-based movement
+* Interactive UI
 
-NumPy
+---
 
-Made as a fun demonstration of computer vision + interactive gamedevelopment.
+## 📜 License
+
+This project is intended for educational and demonstration purposes.
+
+Feel free to modify, experiment with, and build upon it.
