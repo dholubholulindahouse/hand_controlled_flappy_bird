@@ -197,7 +197,7 @@ We recommend:
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
+git clone https://github.com/dholubholulindahouse/hand_controlled_flappy_bird.git
 cd HAND-RECOGNITION-GAME
 ```
 
